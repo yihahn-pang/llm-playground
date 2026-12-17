@@ -1,56 +1,46 @@
-# AI Playground: Fun Streamlit WebApps with Groq + LLaMA
+# AI Playground: LLM Web Apps with Groq and LLaMA
 
-## Project Overview
+Built playful LLM web apps (Groq, LLaMA, Streamlit), including an AI task planner and a sentiment-based vibe checker.
 
-This repository is a collection of interactive and experimental AI web applications built using **Python**, **Streamlit**, and the **Groq API** (powered by **LLaMA models**). The goal is to have fun while building lightweight tools that demonstrate practical and playful uses of large language models (LLMs).
+**Tech:** Python · Streamlit · Groq API · LLaMA · Pandas
 
-Each app is designed to be engaging, intuitive, and user-friendly—even for users with minimal technical background.
+## Overview
 
-## Apps Overview (in `/pages`)
+A collection of lightweight, interactive web apps that show practical and playful uses of large language models. Each app is designed to be intuitive, even for users with little technical background.
 
-### 1. Sticky Note AI
+## Key Features
 
-An AI-enhanced productivity tool that functions like a digital sticky note wall.
+**1. Sticky Note AI:** an AI-assisted task wall.
+- Create tasks with names, descriptions and priority levels.
+- AI-generated planning breakdowns using Groq and LLaMA.
+- Checkable task points with strikethrough, sorting by priority, and editing.
+- Tasks saved to `misc/sticky_note_ai_tasks.json`.
 
-#### Features
-- Create and manage tasks with names, descriptions, and priority levels
-- AI-generated planning breakdown using Groq + LLaMA
-- Checkbox-like task points with strikethrough ability
-- Sort tasks by priority
-- Edit and update sticky notes
-- All tasks are saved in `misc/sticky_note_ai_tasks.json`
+**2. Vibe Checker AI:** analyzes the vibe of a sentence.
+- Classifies any sentence as **Positive** or **Negative**.
+- Returns a matching response from a curated CSV dataset, with background music.
 
-#### Use Case
-Ideal for planning, prioritizing, and organizing personal or work tasks with smart suggestions.
+## Repository Structure
 
-### 2. Vibe Checker AI
-
-A fun app that analyzes the "vibe" of a user-submitted sentence.
-
-#### Features
-- Enter any sentence (e.g., "Describe Yi Hahn in one sentence")
-- AI classifies it as **Positive** or **Negative**
-- Returns a random matching response from a curated CSV dataset
-- Background music plays during use
-
-#### Use Case
-Great for mood checks, icebreakers, or just having fun with AI interactions.
-
-## Repository Contents
-
-- `/pages`: Contains Streamlit app files
-- `/misc`: Contains:
-  - `sticky_note_ai_tasks.json`: Sticky Note AI saved tasks
-  - `vibe_checker_ai_data.csv`: Response data for Vibe Checker AI
-  - `music.mp3`: Background audio for Vibe Checker AI
-- `main.py`: Entry point for launching the Streamlit app
+```
+├─ main.py           # Entry point for the Streamlit app
+├─ pages/            # Individual app pages
+├─ misc/
+│  ├─ sticky_note_ai_tasks.json   # Saved Sticky Note AI tasks
+│  ├─ vibe_checker_ai_data.csv    # Vibe Checker AI responses
+│  └─ music.mp3                   # Vibe Checker AI background audio
+└─ requirements.txt
+```
 
 ## Getting Started
 
-To run in Streamlit Cloud, simply deploy your app on [Streamlit Cloud](https://share.streamlit.io/).
+1. Install dependencies:
+   ```bash
+   pip install streamlit groq pandas
+   ```
+2. Replace `"KEY"` in `pages/1_Sticky_Note_AI.py` and `pages/2_Vibe_Checker_AI.py` with your Groq API key, then run:
+   ```bash
+   streamlit run main.py
+   ```
 
-To run the apps locally:
-
-```bash
-pip install streamlit groq pandas
-streamlit run main.py
+You can also deploy it on [Streamlit Community Cloud](https://share.streamlit.io/).
